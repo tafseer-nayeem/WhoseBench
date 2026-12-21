@@ -1,19 +1,42 @@
-# Whose Data, Whose Benchmark?
+<h1 align="center">WhoseBench</h1>
+<p align="center"><strong><a href="https://arxiv.org/abs/2610.19268">Whose Data, Whose Benchmark? A User-Centric Framework for Auditing Evaluation Resources</a></strong></p>
+<p align="center">
+  <a href="https://arxiv.org/abs/2610.19268"><img src="https://img.shields.io/badge/arXiv-2610.19268-B31B1B" alt="Paper on arXiv"></a>
+  <a href="https://tafseer-nayeem.github.io/WhoseBench/"><img src="https://img.shields.io/badge/Project-Website-19476B" alt="Project website"></a>
+  <a href="https://tafseer-nayeem.github.io/WhoseBench/#checklist"><img src="https://img.shields.io/badge/Audit-Checklist-08736B" alt="Interactive audit checklist"></a>
+</p>
+<p align="center">
+  <a href="#findings">Findings</a> · <a href="#audit-a-benchmark">Audit a benchmark</a> · <a href="#repository-map">Repository map</a> · <a href="#quick-start">Quick start</a> · <a href="#citation">Citation</a>
+</p>
 
-**A user-centric framework for auditing evaluation resources**
+## Whose judgments define a correct answer?
 
-[Paper](https://arxiv.org/abs/2610.19268) | [Project website](https://tafseer-nayeem.github.io/WhoseBench/) | [Code repository](https://github.com/tafseer-nayeem/WhoseBench)
+Write **Jaguars' defense** in one DROP question and the scorer awards full credit. Write **Jaguars' defence** and exact match drops to zero. The answer means the same thing. A spelling convention changes the score.
 
-WhoseBench examines whose conventions, places, and intended users are represented in evaluation resources. The study audits **11 text benchmarks** and **five image-text resources** across seven dimensions. This repository contains the audit code, detector and country lexicons, documentation annotations, derived tables, and figures. It does **not** redistribute the original benchmark corpora or images.
+| Original answer | Alternative | Exact match | Token F1 |
+| :--- | :--- | ---: | ---: |
+| Jaguars' defense | Jaguars' defence | 100% → 0% | 100% → 50% |
+| April 23, 1734 | 23 April 1734 | 100% → 100% | 100% → 100% |
+| April 23, February 3 | 23 April, 3 February | 100% → 0% | 100% → 100% |
 
-## Findings at a glance
+[Examples from the DROP scoring records](results/evaluation_sensitivity_broad/official_drop_paired_records.csv). The last example earns full token credit because it preserves the words and numbers, even though their order changes.
 
-| Analysis | Released finding | Explore |
-| --- | --- | --- |
-| Text conventions | American-centered forms make up 62.4% to 94.4% of *matched signals* across the 11 text benchmarks. | [Convention results](results/convention/README.md) |
-| Scoring sensitivity | On 12 eligible DROP answer pairs, exact match falls from 100.0% to 33.3% after meaning-preserving variants; token F1 falls to 77.2%. | [Paired scoring results](results/evaluation_sensitivity_broad/README.md) |
-| Geographic visibility | The US leads resolved textual country references in four of five image-text resources; Iceland leads CC12M. | [Geographic results](results/geographical_profiling/README.md) |
-| Documentation | All 16 resources operationalize source-user context; none operationalize target-user context. | [Documentation audit](data/documentation_audit/README.md) |
+WhoseBench distinguishes **source users**, who contribute content and judgments, from **target users**, the people whose needs a benchmark score is meant to represent. We examine that relationship across **11 text benchmarks and five image-text resources** using [seven audit dimensions](https://tafseer-nayeem.github.io/WhoseBench/#framework).
+
+## Findings
+
+| Research question | What we found | Explore |
+| :--- | :--- | :--- |
+| Which conventions appear most often? | US forms account for 62.4% to 94.4% of detected signals. Even after excluding spelling, they remain the majority in eight of 11 benchmarks. | [Conventions](results/convention/) |
+| Do equivalent answers earn equal credit? | Across 12 eligible DROP variants from 11 questions, exact match fell from 100% to 33.3%. Token F1 retained more credit at 77.2%. | [Scoring](results/evaluation_sensitivity_broad/) |
+| Which places appear in captions? | The US leads in four resources and Iceland leads in CC12M. Across all five, country visibility tracks economic output more closely than population. | [Geography and GDP](results/geographical_profiling/) |
+| Can readers verify whom a benchmark serves? | All 16 resources document where the content comes from. All mention intended uses, but none provide enough evidence to verify the fit for target users. | [Documentation](data/documentation_audit/) |
+
+## Audit a benchmark
+
+1. **Identify the people involved.** Use the [audit questions](data/audit_taxonomy.csv) to compare who supplies the content, who decides what counts as correct, and who will rely on the score.
+2. **Test a scoring decision.** Take an accepted answer and change one convention while preserving meaning. Record both scores and the accepted references. [See worked examples](results/evaluation_sensitivity_broad/).
+3. **Document the evidence.** Review the [six-question checklist](https://tafseer-nayeem.github.io/WhoseBench/#checklist), score each criterion with the [rubric](data/documentation_audit/documentation_audit_rubric.csv), and use the [reporting template](data/documentation_audit/documentation_template.csv) to record gaps and recommended uses.
 
 ## Repository map
 
@@ -62,6 +85,23 @@ Recompute the paired scoring analysis (downloads pinned upstream reference data)
   --output-dir /tmp/whosebench_truthfulqa_similarity
 ```
 
-The DROP script uses the bundled AllenNLP evaluator, with attribution and license in [`scripts/sensitivity/third_party/`](scripts/sensitivity/third_party/). DROP exact match and token F1 are different measures; the TruthfulQA similarity experiment is a **reference-side counterfactual**, not a measured change in model accuracy. Full convention and geographic reruns require acquiring the upstream corpora and rebuilding intermediate inputs. The local validator checks selected released values, not every upstream extraction step.
+The DROP analysis uses the bundled AllenNLP evaluator. See [attribution and license](scripts/sensitivity/third_party/). The TruthfulQA analysis compares valid reference variants using similarity metrics. Both analyses isolate scorer behavior without generating new model answers.
 
-Use the included country lexicon to reproduce released outputs; rebuilding it with newer Babel or GeoNames data can change entries. The optional builder requires `--output-csv` and will not overwrite the included lexicon by default. See [`DATA_SOURCES.md`](DATA_SOURCES.md) for source and licensing details.
+## Data and licensing
+
+This repository includes the audit code, annotations, lexicons, derived tables and figures. The [source guide](DATA_SOURCES.md) explains how to obtain the original benchmark corpora and images for full reruns. The validator checks selected released values.
+
+Use the included country lexicon for reproduction. Newer Babel or GeoNames releases may change the entries. The optional builder requires `--output-csv` and leaves the included lexicon intact by default. See the [repository license](LICENSE) and [source-specific terms](DATA_SOURCES.md).
+
+## Citation
+
+```bibtex
+@misc{nayeem2026whosebench,
+  title = {Whose Data, Whose Benchmark? A User-Centric Framework for Auditing Evaluation Resources},
+  author = {Nayeem, Mir Tafseer and Rafiei, Davood},
+  year = {2026},
+  archivePrefix = {arXiv},
+  eprint = {2610.19268},
+  url = {https://arxiv.org/abs/2610.19268}
+}
+```

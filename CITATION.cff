@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the WhoseBench paper when using this framework or the released audits."
+title: WhoseBench
+type: software
+license: Apache-2.0
+repository-code: https://github.com/tafseer-nayeem/WhoseBench
+url: https://tafseer-nayeem.github.io/WhoseBench/
+authors: &authors
+  - given-names: Mir Tafseer
+    family-names: Nayeem
+  - given-names: Davood
+    family-names: Rafiei
+preferred-citation:
+  type: article
+  title: "Whose Data, Whose Benchmark? A User-Centric Framework for Auditing Evaluation Resources"
+  authors: *authors
+  journal: arXiv
+  year: 2026
+  url: https://arxiv.org/abs/2610.19268

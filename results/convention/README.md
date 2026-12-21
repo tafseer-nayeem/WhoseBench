@@ -20,6 +20,8 @@ The audit matches selected spelling, date, time, and measurement forms in 11 tex
 | MedQA | 65.85% | 62.41% |
 | SVAMP | 9.30% | 85.11% |
 
-The two columns use **different denominators**: item coverage versus shares among matches. Excluding spelling, American-centered forms remain a majority in eight of 11 resources; see the [project site's benchmark table](https://tafseer-nayeem.github.io/WhoseBench/#conventions) and the [category-level CSV](tables/convention_summary/category_panel_values.csv). This is a pattern in observable forms, not an inference about user identities.
+**Read the columns together.** TruthfulQA has the highest US share (94.44%), yet only 7.59% of its items contain a detected signal. In DROP, the US share is lower (74.70%), but signals appear in 78.08% of items. The first column tells you how often the detector finds evidence; the second describes the balance of that evidence.
+
+Excluding spelling, American-centered forms remain a majority in eight of 11 resources; see the [project site's benchmark table](https://tafseer-nayeem.github.io/WhoseBench/#conventions) and the [category-level CSV](tables/convention_summary/category_panel_values.csv). This is a pattern in observable forms, not an inference about user identities.
 
 The [`tables/`](tables/) directory also includes benchmark/provider variation summaries and term frequencies. [`scripts/convention/`](../../scripts/convention/) contains acquisition and scanning code. Scorer-side consequences of valid answer variants are documented separately in the [sensitivity results](../evaluation_sensitivity_broad/README.md).

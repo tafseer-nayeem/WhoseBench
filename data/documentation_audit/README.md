@@ -13,6 +13,14 @@ Two annotators reviewed public papers, dataset cards, and repositories for all *
 
 These values are from the [released summary CSV](documentation_audit_summary.csv). The [project site](https://tafseer-nayeem.github.io/WhoseBench/#documentation) gives the audit questions and examples. In particular, every resource identifies a content source, but none operationalizes the target-user or evaluation context.
 
+## Apply the rubric
+
+Start with the [interactive checklist](https://tafseer-nayeem.github.io/WhoseBench/#checklist). For each criterion, record a source and a passage that supports the score. For example, naming a school as the intended setting tells readers where a system might be used. Specifying students’ reading levels, the tasks they perform and how those tasks informed item selection gives readers evidence to assess that fit.
+
+Compare the [first](documentation_audit_annotator1_scores.csv) and [second](documentation_audit_annotator2_scores.csv) annotations before consulting the [adjudicated scores](documentation_audit_adjudicated_scores.csv). The annotators agreed on 95 of 96 decisions (Cohen’s κ = 0.984). The [one disagreement](documentation_audit_disagreements.csv) concerned geographic metadata.
+
+## Agreement
+
 To recompute inter-annotator agreement without modifying released files:
 
 ```bash
