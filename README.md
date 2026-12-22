@@ -11,6 +11,8 @@
 
 ## How well do benchmarks represent the people they are meant to serve?
 
+A school selecting a classroom assistant needs to know whether a benchmark score applies to its students. Knowing where the questions came from leaves open whose answers the scoring rules accept.
+
 WhoseBench distinguishes **source users**, who contribute content and judgments, from **target users**, the people whose needs a benchmark score is meant to represent. We examine that relationship across **11 text benchmarks and five image-text resources** using [seven audit dimensions](https://tafseer-nayeem.github.io/WhoseBench/#framework).
 
 We examine whose language earns credit, which countries appear in captions and how closely that visibility tracks economic output. Consider how two users might answer the same question.
@@ -35,6 +37,12 @@ Write **Jaguars' defense** in one DROP question and the scorer awards full credi
 | Do equivalent answers earn equal credit? | Across 12 eligible DROP variants from 11 questions, exact match fell from 100% to 33.3%. Token F1 retained more credit at 77.2%. | [Scoring](results/evaluation_sensitivity_broad/) |
 | Which places appear in captions? | The US leads in four resources and Iceland leads in CC12M. Across all five, country visibility tracks economic output more closely than population. | [Geography and GDP](results/geographical_profiling/) |
 | Can readers verify whom a benchmark serves? | All 16 resources document where the content comes from. All mention intended uses, but none provide enough evidence to verify the fit for target users. | [Documentation](data/documentation_audit/) |
+
+### What explains the differences between countries?
+
+Across five resources, GDP alone explained more variation in country mentions (mean R² = 0.614) than tourism (0.347) or population (0.252). Adding population to GDP raised the mean to just 0.617. The outcome is the country named in the text, which may differ from where a photograph was taken (Table 13).
+
+**Checking the documentation rubric.** Two annotators agreed on 95 of 96 decisions before adjudication (Cohen’s κ = 0.984). The one disagreement was whether CC12M’s image URLs gave readers enough information to determine the source or geographic context (Table 15).
 
 ## Audit a benchmark
 
