@@ -11,7 +11,7 @@
 
 ## How well do benchmarks represent the people they are meant to serve?
 
-A school selecting a classroom assistant needs to know whether a benchmark score applies to its students. Knowing where the questions came from leaves open whose answers the scoring rules accept.
+Where does a benchmark score apply? A dataset can document every source and still leave a school or clinic unsure whether its users’ language and circumstances are represented. Our audit connects the examples, human judgments and scoring rules behind each result to the claims it can support.
 
 WhoseBench distinguishes **source users**, who contribute content and judgments, from **target users**, the people whose needs a benchmark score is meant to represent. We examine that relationship across **11 text benchmarks and five image-text resources** using [seven audit dimensions](https://tafseer-nayeem.github.io/WhoseBench/#framework).
 
