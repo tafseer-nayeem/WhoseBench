@@ -9,7 +9,13 @@
   <a href="#findings">Findings</a> · <a href="#audit-a-benchmark">Audit a benchmark</a> · <a href="#repository-map">Repository map</a> · <a href="#quick-start">Quick start</a> · <a href="#citation">Citation</a>
 </p>
 
-## Whose judgments define a correct answer?
+## How well do benchmarks represent the people they are meant to serve?
+
+WhoseBench distinguishes **source users**, who contribute content and judgments, from **target users**, the people whose needs a benchmark score is meant to represent. We examine that relationship across **11 text benchmarks and five image-text resources** using [seven audit dimensions](https://tafseer-nayeem.github.io/WhoseBench/#framework).
+
+We examine whose language earns credit, which countries appear in captions and how closely that visibility tracks economic output. Consider how two users might answer the same question.
+
+### When does an equivalent answer lose credit?
 
 Write **Jaguars' defense** in one DROP question and the scorer awards full credit. Write **Jaguars' defence** and exact match drops to zero. The answer means the same thing. A spelling convention changes the score.
 
@@ -20,8 +26,6 @@ Write **Jaguars' defense** in one DROP question and the scorer awards full credi
 | April 23, February 3 | 23 April, 3 February | 100% → 0% | 100% → 100% |
 
 [Examples from the DROP scoring records](results/evaluation_sensitivity_broad/official_drop_paired_records.csv). The last example earns full token credit because it preserves the words and numbers, even though their order changes.
-
-WhoseBench distinguishes **source users**, who contribute content and judgments, from **target users**, the people whose needs a benchmark score is meant to represent. We examine that relationship across **11 text benchmarks and five image-text resources** using [seven audit dimensions](https://tafseer-nayeem.github.io/WhoseBench/#framework).
 
 ## Findings
 
